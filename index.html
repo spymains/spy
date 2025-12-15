@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eternal Grind - Infinite RPG</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="stylesheet" href="css/effects.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <div class="menu-background"></div>
+            <div class="menu-content">
+                <h1 class="game-title">
+                    <span class="title-eternal">ETERNAL</span>
+                    <span class="title-grind">GRIND</span>
+                </h1>
+                <p class="tagline">Forge Your Legend. Endlessly.</p>
+                <div class="menu-buttons">
+                    <button class="menu-btn" id="new-game-btn">
+                        <span class="btn-icon">⚔️</span>
+                        <span class="btn-text">New Game</span>
+                    </button>
+                    <button class="menu-btn" id="continue-btn" style="display: none;">
+                        <span class="btn-icon">📜</span>
+                        <span class="btn-text">Continue</span>
+                    </button>
+                    <button class="menu-btn" id="settings-btn">
+                        <span class="btn-icon">⚙️</span>
+                        <span class="btn-text">Settings</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Character Creation -->
+        <div id="character-creation" class="screen">
+            <div class="panel">
+                <h2>Create Your Hero</h2>
+                <div class="creation-content">
+                    <div class="class-selection">
+                        <h3>Choose Your Class</h3>
+                        <div class="class-grid">
+                            <div class="class-card" data-class="warrior">
+                                <div class="class-icon">🗡️</div>
+                                <h4>Warrior</h4>
+                                <p>Master of melee combat. High HP and defense.</p>
+                                <div class="class-stats">
+                                    <span>STR: ★★★</span>
+                                    <span>VIT: ★★★</span>
+                                    <span>AGI: ★★</span>
+                                    <span>INT: ★</span>
+                                </div>
+                            </div>
+                            <div class="class-card" data-class="mage">
+                                <div class="class-icon">🔮</div>
+                                <h4>Mage</h4>
+                                <p>Wielder of arcane magic. High damage spells.</p>
+                                <div class="class-stats">
+                                    <span>STR: ★</span>
+                                    <span>VIT: ★★</span>
+                                    <span>AGI: ★★</span>
+                                    <span>INT: ★★★</span>
+                                </div>
+                            </div>
+                            <div class="class-card" data-class="rogue">
+                                <div class="class-icon">🗡️</div>
+                                <h4>Rogue</h4>
+                                <p>Swift assassin. Critical hits and evasion.</p>
+                                <div class="class-stats">
+                                    <span>STR: ★★</span>
+                                    <span>VIT: ★</span>
+                                    <span>AGI: ★★★</span>
+                                    <span>INT: ★★</span>
+                                </div>
+                            </div>
+                            <div class="class-card" data-class="ranger">
+                                <div class="class-icon">🏹</div>
+                                <h4>Ranger</h4>
+                                <p>Master archer. Balanced offense and utility.</p>
+                                <div class="class-stats">
+                                    <span>STR: ★★</span>
+                                    <span>VIT: ★★</span>
+                                    <span>AGI: ★★★</span>
+                                    <span>INT: ★★</span>
+                                </div>
+                            </div>
+                            <div class="class-card" data-class="paladin">
+                                <div class="class-icon">🛡️</div>
+                                <h4>Paladin</h4>
+                                <p>Holy knight. Healing and protection.</p>
+                                <div class="class-stats">
+                                    <span>STR: ★★</span>
+                                    <span>VIT: ★★★</span>
+                                    <span>AGI: ★</span>
+                                    <span>INT: ★★</span>
+                                </div>
+                            </div>
+                            <div class="class-card" data-class="necromancer">
+                                <div class="class-icon">💀</div>
+                                <h4>Necromancer</h4>
+                                <p>Dark sorcerer. Summons and life drain.</p>
+                                <div class="class-stats">
+                                    <span>STR: ★</span>
+                                    <span>VIT: ★★</span>
+                                    <span>AGI: ★</span>
+                                    <span>INT: ★★★</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="name-input">
+                        <label for="hero-name">Hero Name</label>
+                        <input type="text" id="hero-name" placeholder="Enter your name..." maxlength="20">
+                    </div>
+                    <button class="btn-primary" id="start-game-btn" disabled>Begin Your Journey</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <!-- Top Bar -->
+            <div id="top-bar">
+                <div class="player-info">
+                    <div class="player-portrait">
+                        <div class="portrait-frame">
+                            <span id="player-class-icon">⚔️</span>
+                        </div>
+                        <span id="player-level">Lv.1</span>
+                    </div>
+                    <div class="player-bars">
+                        <div class="bar-container">
+                            <div class="bar hp-bar">
+                                <div class="bar-fill" id="hp-fill"></div>
+                                <span class="bar-text" id="hp-text">100/100</span>
+                            </div>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar mana-bar">
+                                <div class="bar-fill" id="mana-fill"></div>
+                                <span class="bar-text" id="mana-text">50/50</span>
+                            </div>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar exp-bar">
+                                <div class="bar-fill" id="exp-fill"></div>
+                                <span class="bar-text" id="exp-text">0/100</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="currency-display">
+                    <div class="currency gold">
+                        <span class="currency-icon">🪙</span>
+                        <span id="gold-amount">0</span>
+                    </div>
+                    <div class="currency gems">
+                        <span class="currency-icon">💎</span>
+                        <span id="gems-amount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Game Area -->
+            <div id="main-area">
+                <!-- Combat Area -->
+                <div id="combat-area">
+                    <canvas id="game-canvas"></canvas>
+                    <div id="combat-ui">
+                        <div id="enemy-info" class="hidden">
+                            <span id="enemy-name">Enemy</span>
+                            <div class="bar enemy-hp-bar">
+                                <div class="bar-fill" id="enemy-hp-fill"></div>
+                            </div>
+                        </div>
+                        <div id="damage-numbers"></div>
+                    </div>
+                </div>
+
+                <!-- Skill Bar -->
+                <div id="skill-bar">
+                    <div class="skill-slots">
+                        <div class="skill-slot" data-slot="1">
+                            <div class="skill-icon">⚔️</div>
+                            <span class="skill-key">1</span>
+                            <div class="skill-cooldown"></div>
+                        </div>
+                        <div class="skill-slot" data-slot="2">
+                            <div class="skill-icon">🔥</div>
+                            <span class="skill-key">2</span>
+                            <div class="skill-cooldown"></div>
+                        </div>
+                        <div class="skill-slot" data-slot="3">
+                            <div class="skill-icon">❄️</div>
+                            <span class="skill-key">3</span>
+                            <div class="skill-cooldown"></div>
+                        </div>
+                        <div class="skill-slot" data-slot="4">
+                            <div class="skill-icon">⚡</div>
+                            <span class="skill-key">4</span>
+                            <div class="skill-cooldown"></div>
+                        </div>
+                        <div class="skill-slot" data-slot="5">
+                            <div class="skill-icon">💚</div>
+                            <span class="skill-key">5</span>
+                            <div class="skill-cooldown"></div>
+                        </div>
+                        <div class="skill-slot ultimate" data-slot="6">
+                            <div class="skill-icon">💥</div>
+                            <span class="skill-key">R</span>
+                            <div class="skill-cooldown"></div>
+                        </div>
+                    </div>
+                    <div class="potion-slots">
+                        <div class="potion-slot" data-potion="health">
+                            <div class="potion-icon">🧪</div>
+                            <span class="potion-count" id="health-potion-count">5</span>
+                            <span class="potion-key">Q</span>
+                        </div>
+                        <div class="potion-slot" data-potion="mana">
+                            <div class="potion-icon">🧪</div>
+                            <span class="potion-count" id="mana-potion-count">5</span>
+                            <span class="potion-key">E</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side Panel -->
+            <div id="side-panel">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="quests">📜 Quests</button>
+                    <button class="tab-btn" data-tab="inventory">🎒 Inventory</button>
+                    <button class="tab-btn" data-tab="skills">⭐ Skills</button>
+                    <button class="tab-btn" data-tab="stats">📊 Stats</button>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-panel active" id="quests-panel">
+                        <h3>Active Quests</h3>
+                        <div id="quest-list"></div>
+                        <button class="btn-secondary" id="get-quest-btn">Get New Quest</button>
+                    </div>
+                    <div class="tab-panel" id="inventory-panel">
+                        <h3>Equipment</h3>
+                        <div id="equipment-slots">
+                            <div class="equip-slot" data-slot="weapon">
+                                <span class="slot-label">Weapon</span>
+                            </div>
+                            <div class="equip-slot" data-slot="helmet">
+                                <span class="slot-label">Helmet</span>
+                            </div>
+                            <div class="equip-slot" data-slot="armor">
+                                <span class="slot-label">Armor</span>
+                            </div>
+                            <div class="equip-slot" data-slot="gloves">
+                                <span class="slot-label">Gloves</span>
+                            </div>
+                            <div class="equip-slot" data-slot="boots">
+                                <span class="slot-label">Boots</span>
+                            </div>
+                            <div class="equip-slot" data-slot="ring">
+                                <span class="slot-label">Ring</span>
+                            </div>
+                            <div class="equip-slot" data-slot="amulet">
+                                <span class="slot-label">Amulet</span>
+                            </div>
+                        </div>
+                        <h3>Inventory</h3>
+                        <div id="inventory-grid"></div>
+                    </div>
+                    <div class="tab-panel" id="skills-panel">
+                        <h3>Skills</h3>
+                        <div id="skill-tree"></div>
+                        <div class="skill-points">
+                            Skill Points: <span id="skill-points">0</span>
+                        </div>
+                    </div>
+                    <div class="tab-panel" id="stats-panel">
+                        <h3>Character Stats</h3>
+                        <div id="stats-display"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div id="bottom-nav">
+                <button class="nav-btn" data-action="zones">
+                    <span class="nav-icon">🗺️</span>
+                    <span class="nav-text">Zones</span>
+                </button>
+                <button class="nav-btn" data-action="bosses">
+                    <span class="nav-icon">👹</span>
+                    <span class="nav-text">Bosses</span>
+                </button>
+                <button class="nav-btn" data-action="shop">
+                    <span class="nav-icon">🏪</span>
+                    <span class="nav-text">Shop</span>
+                </button>
+                <button class="nav-btn" data-action="forge">
+                    <span class="nav-icon">🔨</span>
+                    <span class="nav-text">Forge</span>
+                </button>
+                <button class="nav-btn" data-action="achievements">
+                    <span class="nav-icon">🏆</span>
+                    <span class="nav-text">Achievements</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Modal Container -->
+        <div id="modal-container" class="hidden">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content" id="modal-content"></div>
+        </div>
+
+        <!-- Loot Popup -->
+        <div id="loot-popup" class="hidden">
+            <div class="loot-content">
+                <h3>Loot Obtained!</h3>
+                <div id="loot-items"></div>
+                <button class="btn-primary" id="close-loot">Collect</button>
+            </div>
+        </div>
+
+        <!-- Level Up Popup -->
+        <div id="levelup-popup" class="hidden">
+            <div class="levelup-content">
+                <h2>LEVEL UP!</h2>
+                <span id="new-level">Level 2</span>
+                <div id="stat-increases"></div>
+            </div>
+        </div>
+
+        <!-- Floating Combat Text Container -->
+        <div id="floating-text-container"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/data/items.js"></script>
+    <script src="js/data/skills.js"></script>
+    <script src="js/data/enemies.js"></script>
+    <script src="js/data/quests.js"></script>
+    <script src="js/data/zones.js"></script>
+    <script src="js/systems/player.js"></script>
+    <script src="js/systems/combat.js"></script>
+    <script src="js/systems/inventory.js"></script>
+    <script src="js/systems/quest.js"></script>
+    <script src="js/systems/loot.js"></script>
+    <script src="js/rendering/canvas.js"></script>
+    <script src="js/rendering/effects.js"></script>
+    <script src="js/ui/ui.js"></script>
+    <script src="js/ui/modals.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

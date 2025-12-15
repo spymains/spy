@@ -1,0 +1,927 @@
+/* ========================================
+   ETERNAL GRIND - UI Components
+   ======================================== */
+
+/* ========================================
+   Modal System
+   ======================================== */
+#modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#modal-container.hidden {
+    display: none;
+}
+
+.modal-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    position: relative;
+    background: var(--bg-panel);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 800px;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--accent-gold);
+    margin: 0;
+}
+
+.modal-close {
+    width: 36px;
+    height: 36px;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all var(--transition-fast);
+}
+
+.modal-close:hover {
+    background: var(--accent-red);
+    border-color: var(--accent-red);
+    color: white;
+}
+
+/* ========================================
+   Zones Modal
+   ======================================== */
+.zones-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.zone-card {
+    background: var(--bg-medium);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.zone-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.05) 100%);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.zone-card:hover::before {
+    opacity: 1;
+}
+
+.zone-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-blue);
+    box-shadow: 0 10px 30px rgba(74, 158, 255, 0.2);
+}
+
+.zone-card.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.zone-card.locked:hover {
+    transform: none;
+    border-color: var(--border-color);
+    box-shadow: none;
+}
+
+.zone-card.active {
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.zone-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.zone-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.zone-level {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.zone-enemies {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.zone-lock-info {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.8);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: var(--accent-red);
+}
+
+/* ========================================
+   Boss Modal
+   ======================================== */
+.boss-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.boss-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: var(--bg-medium);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.boss-card:hover:not(.locked) {
+    border-color: var(--rarity-legendary);
+    box-shadow: 0 0 30px rgba(255, 128, 0, 0.3);
+}
+
+.boss-card.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.boss-icon {
+    font-size: 4rem;
+    min-width: 80px;
+    text-align: center;
+}
+
+.boss-info {
+    flex: 1;
+}
+
+.boss-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    color: var(--rarity-legendary);
+    margin-bottom: 0.3rem;
+}
+
+.boss-title {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.boss-level {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.boss-rewards {
+    text-align: right;
+}
+
+.boss-rewards h4 {
+    color: var(--accent-gold);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.boss-loot {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* ========================================
+   Shop Modal
+   ======================================== */
+.shop-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.shop-tab {
+    padding: 0.6rem 1.2rem;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.shop-tab:hover {
+    border-color: var(--accent-blue);
+    color: var(--text-primary);
+}
+
+.shop-tab.active {
+    background: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: var(--bg-dark);
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.shop-item {
+    background: var(--bg-dark);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.shop-item:hover {
+    border-color: var(--accent-gold);
+    transform: translateY(-3px);
+}
+
+.shop-item-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.shop-item-name {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.shop-item-price {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: bold;
+    color: var(--accent-gold);
+}
+
+/* ========================================
+   Forge Modal
+   ======================================== */
+.forge-section {
+    margin-bottom: 2rem;
+}
+
+.forge-section h3 {
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+}
+
+.forge-slots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.forge-slot {
+    width: 80px;
+    height: 80px;
+    background: var(--bg-dark);
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.forge-slot:hover {
+    border-color: var(--accent-blue);
+    border-style: solid;
+}
+
+.forge-slot.filled {
+    border-style: solid;
+}
+
+.forge-arrow {
+    font-size: 2rem;
+    color: var(--accent-gold);
+}
+
+.forge-result {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, var(--bg-dark) 0%, rgba(255, 215, 0, 0.1) 100%);
+    border: 2px solid var(--accent-gold);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+}
+
+.forge-cost {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}
+
+.forge-btn {
+    display: block;
+    width: 200px;
+    margin: 0 auto;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-dark) 100%);
+    border: none;
+    border-radius: 4px;
+    color: var(--bg-dark);
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.forge-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+}
+
+.forge-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   Item Tooltip
+   ======================================== */
+.item-tooltip {
+    position: fixed;
+    z-index: 2000;
+    background: var(--bg-panel);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem;
+    min-width: 250px;
+    max-width: 350px;
+    pointer-events: none;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.tooltip-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tooltip-icon {
+    font-size: 1.5rem;
+}
+
+.tooltip-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+}
+
+.tooltip-name.common { color: var(--rarity-common); }
+.tooltip-name.uncommon { color: var(--rarity-uncommon); }
+.tooltip-name.rare { color: var(--rarity-rare); }
+.tooltip-name.epic { color: var(--rarity-epic); }
+.tooltip-name.legendary { color: var(--rarity-legendary); }
+.tooltip-name.mythic { color: var(--rarity-mythic); }
+.tooltip-name.divine { color: var(--rarity-divine); }
+
+.tooltip-type {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.tooltip-stats {
+    margin-bottom: 0.5rem;
+}
+
+.tooltip-stat {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    padding: 0.2rem 0;
+}
+
+.tooltip-stat-name {
+    color: var(--text-secondary);
+}
+
+.tooltip-stat-value {
+    color: var(--accent-green);
+}
+
+.tooltip-bonus {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.tooltip-bonus-text {
+    font-size: 0.85rem;
+    color: var(--accent-purple);
+    font-style: italic;
+}
+
+.tooltip-flavor {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.tooltip-requirements {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.85rem;
+}
+
+.tooltip-req-met {
+    color: var(--accent-green);
+}
+
+.tooltip-req-unmet {
+    color: var(--accent-red);
+}
+
+/* ========================================
+   Skill Tooltip
+   ======================================== */
+.skill-tooltip {
+    position: fixed;
+    z-index: 2000;
+    background: var(--bg-panel);
+    border: 2px solid var(--accent-blue);
+    border-radius: 8px;
+    padding: 1rem;
+    min-width: 250px;
+    max-width: 300px;
+    pointer-events: none;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.skill-tooltip-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.skill-tooltip-icon {
+    font-size: 1.5rem;
+}
+
+.skill-tooltip-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--accent-blue);
+}
+
+.skill-tooltip-type {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.skill-tooltip-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+}
+
+.skill-tooltip-stats {
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.85rem;
+}
+
+.skill-tooltip-cost {
+    color: #3498db;
+}
+
+.skill-tooltip-cooldown {
+    color: var(--text-muted);
+}
+
+.skill-tooltip-damage {
+    color: var(--accent-red);
+}
+
+/* ========================================
+   Loot Popup
+   ======================================== */
+#loot-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1500;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+#loot-popup.hidden {
+    display: none;
+}
+
+.loot-content {
+    background: var(--bg-panel);
+    border: 2px solid var(--accent-gold);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    animation: lootBounce 0.5s ease;
+}
+
+@keyframes lootBounce {
+    0% { transform: scale(0.8); opacity: 0; }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.loot-content h3 {
+    font-family: 'Cinzel', serif;
+    color: var(--accent-gold);
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+#loot-items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    max-width: 400px;
+}
+
+.loot-item {
+    width: 70px;
+    height: 70px;
+    background: var(--bg-dark);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    animation: lootItemPop 0.3s ease backwards;
+}
+
+.loot-item:nth-child(1) { animation-delay: 0.1s; }
+.loot-item:nth-child(2) { animation-delay: 0.2s; }
+.loot-item:nth-child(3) { animation-delay: 0.3s; }
+.loot-item:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes lootItemPop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.loot-item-icon {
+    font-size: 1.8rem;
+}
+
+.loot-item-count {
+    position: absolute;
+    bottom: 2px;
+    right: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.loot-gold {
+    border-color: var(--accent-gold) !important;
+}
+
+.loot-exp {
+    border-color: var(--accent-purple) !important;
+}
+
+/* ========================================
+   Level Up Popup
+   ======================================== */
+#levelup-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.9);
+}
+
+#levelup-popup.hidden {
+    display: none;
+}
+
+.levelup-content {
+    text-align: center;
+    animation: levelupBurst 0.8s ease;
+}
+
+@keyframes levelupBurst {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.levelup-content h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 4rem;
+    color: var(--accent-gold);
+    text-shadow:
+        0 0 20px rgba(255, 215, 0, 0.8),
+        0 0 40px rgba(255, 215, 0, 0.5),
+        0 0 60px rgba(255, 215, 0, 0.3);
+    margin-bottom: 0.5rem;
+    animation: levelupGlow 1s ease infinite alternate;
+}
+
+@keyframes levelupGlow {
+    from { text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.5); }
+    to { text-shadow: 0 0 30px rgba(255, 215, 0, 1), 0 0 60px rgba(255, 215, 0, 0.7); }
+}
+
+#new-level {
+    display: block;
+    font-size: 2rem;
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+}
+
+#stat-increases {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.stat-increase {
+    color: var(--accent-green);
+    animation: statSlideIn 0.5s ease backwards;
+}
+
+.stat-increase:nth-child(1) { animation-delay: 0.3s; }
+.stat-increase:nth-child(2) { animation-delay: 0.4s; }
+.stat-increase:nth-child(3) { animation-delay: 0.5s; }
+.stat-increase:nth-child(4) { animation-delay: 0.6s; }
+
+@keyframes statSlideIn {
+    from { transform: translateX(-20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* ========================================
+   Achievements
+   ======================================== */
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.achievement-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--bg-medium);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem;
+    opacity: 0.5;
+}
+
+.achievement-card.unlocked {
+    opacity: 1;
+    border-color: var(--accent-gold);
+}
+
+.achievement-icon {
+    font-size: 2.5rem;
+    min-width: 50px;
+    text-align: center;
+}
+
+.achievement-info h4 {
+    color: var(--text-primary);
+    margin-bottom: 0.2rem;
+}
+
+.achievement-info p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.achievement-progress {
+    height: 4px;
+    background: var(--bg-dark);
+    border-radius: 2px;
+    margin-top: 0.5rem;
+    overflow: hidden;
+}
+
+.achievement-progress-fill {
+    height: 100%;
+    background: var(--accent-gold);
+    transition: width var(--transition-normal);
+}
+
+/* ========================================
+   Notification Toast
+   ======================================== */
+.toast-container {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.toast {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    animation: toastSlideIn 0.3s ease;
+    min-width: 250px;
+}
+
+@keyframes toastSlideIn {
+    from { transform: translateX(100px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.toast.success { border-color: var(--accent-green); }
+.toast.error { border-color: var(--accent-red); }
+.toast.warning { border-color: var(--accent-gold); }
+.toast.info { border-color: var(--accent-blue); }
+
+.toast-icon {
+    font-size: 1.3rem;
+}
+
+.toast-message {
+    flex: 1;
+    font-size: 0.95rem;
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0;
+}
+
+/* ========================================
+   Skill Tree
+   ======================================== */
+#skill-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.skill-tree-node {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--bg-dark);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.8rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.skill-tree-node:hover {
+    border-color: var(--accent-blue);
+}
+
+.skill-tree-node.learned {
+    border-color: var(--accent-gold);
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, transparent 100%);
+}
+
+.skill-tree-node.locked {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.skill-tree-icon {
+    font-size: 1.8rem;
+    min-width: 40px;
+    text-align: center;
+}
+
+.skill-tree-info {
+    flex: 1;
+}
+
+.skill-tree-name {
+    font-weight: bold;
+    margin-bottom: 0.2rem;
+}
+
+.skill-tree-desc {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.skill-tree-level {
+    font-size: 0.9rem;
+    color: var(--accent-gold);
+    font-weight: bold;
+}
